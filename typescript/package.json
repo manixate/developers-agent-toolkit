@@ -26,6 +26,9 @@
     "agent-toolkit",
     "mcp",
     "modelcontextprotocol",
+    "openai",
+    "langchain",
+    "ai-sdk",
     "mastercard",
     "mastercard-developers"
   ],
@@ -33,6 +36,18 @@
     "./mcp": {
       "types": "./mcp/index.d.ts",
       "default": "./mcp/index.js"
+    },
+    "./openai": {
+      "types": "./openai/index.d.ts",
+      "default": "./openai/index.js"
+    },
+    "./langchain": {
+      "types": "./langchain/index.d.ts",
+      "default": "./langchain/index.js"
+    },
+    "./ai-sdk": {
+      "types": "./ai-sdk/index.d.ts",
+      "default": "./ai-sdk/index.js"
     }
   },
   "engines": {
@@ -57,9 +72,13 @@
     "typescript": "^5.8.3"
   },
   "dependencies": {
+    "@langchain/core": "^0.3.75",
     "@modelcontextprotocol/sdk": "^1.17.0",
+    "ai": "^5.0.44",
     "node-fetch": "^2.7.0",
-    "zod": "^3.24.4"
+    "openai": "^5.20.2",
+    "zod": "^3.24.4",
+    "zod-to-json-schema": "^3.24.6"
   },
   "lint-staged": {
     "*.{mjs,js,jsx,ts,tsx}": [
