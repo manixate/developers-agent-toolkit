@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 const esbuild = require('esbuild');
 const fsSync = require('fs');
-const dxt = require('@anthropic-ai/dxt');
+const mcpb = require('@anthropic-ai/mcpb');
 const packageJson = require('./package.json');
 
 // Base build configuration
@@ -13,14 +13,14 @@ const config = {
   format: 'cjs',
   minify: true,
   tsconfig: 'tsconfig.json',
-  outfile: 'dxt/dist/index.js',
+  outfile: 'mcpb/dist/index.js',
 };
 
 async function build() {
   try {
-    const outDir = 'dxt/dist';
+    const outDir = 'mcpb/dist';
 
-    console.log('🔨 Building DXT bundle with esbuild...');
+    console.log('🔨 Building MCPB bundle with esbuild...');
     console.log('📦 Bundling all dependencies for standalone distribution');
 
     // Ensure output directory exists
@@ -56,14 +56,14 @@ async function build() {
 build();
 
 const packageVersion = packageJson.version;
-const dxtFilename = `mastercard-developers-mcp-${packageVersion}.dxt`;
+const mcpbFilename = `mastercard-developers-mcp-${packageVersion}.mcpb`;
 
-console.log('📦 Creating DXT extension...');
-dxt.packExtension({
-  extensionPath: 'dxt',
-  outputPath: dxtFilename,
+console.log('📦 Creating MCPB extension...');
+mcpb.packExtension({
+  extensionPath: 'mcpb',
+  outputPath: mcpbFilename,
   silent: true,
 });
 
-console.log('🎉 DXT extension built successfully');
-console.log(`Output: ${dxtFilename}`);
+console.log('🎉 MCPB extension built successfully');
+console.log(`Output: ${mcpbFilename}`);

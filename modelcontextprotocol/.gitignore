@@ -6,3 +6,5 @@ node_modules
 dxt-dist
 *.dxt
 coverage
+mcpb
+*.mcpb
